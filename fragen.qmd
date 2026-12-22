@@ -5,19 +5,11 @@ pagetitle: "Fragen · mech-interp.log"
 
 Eine lebende Liste von Fragen, die beim Lesen, Rechnen und Experimentieren auftauchen. Aus guten offenen Fragen werden später kleine Forschungsprojekte.
 
-## Mathematik & Geometrie
-- [ ] Wie stark hängt die Geometrie von Superposition (Polytope in $\mathbb{R}^d$) von der genauen Aktivierungsfunktion (ReLU vs. GELU vs. SwiGLU) ab?
-- [ ] Warum funktioniert die lineare Näherung bei *Attribution Patching* in tiefen Transformern trotz LayerNorm und Softmax überraschend gut — und wo bricht sie zusammen?
-
-## Transformer & Circuits
-- [ ] Wie sauber lässt sich die QK-/OV-Zerlegung noch interpretieren, wenn MLPs zwischen den Attention-Layern aktiv sind?
-- [ ] Welche Rolle spielen frühe Layer bei mehrsprachigen Prompts (Deutsch vs. Englisch): wird zuerst auf eine sprachunabhängige Repräsentation abgebildet?
-
-## Sparse Autoencoders & Circuit Tracing
-- [ ] Wann schlägt eine einfache lineare Probe ein vortrainiertes SAE-Feature — und woran erkennt man *Feature Absorption*?
-
 ## Infrastruktur & Numerik
 - [ ] Hat die Hardware-Ausführung (CPU vs. GPU, Gleitkomma-Präzision wie `float32`/`bfloat16`, nicht-deterministische Rundung) in der Praxis Einfluss auf das Verhalten oder die Interpretierbarkeit eines Modells?
+
+## Interpretability & LLMs
+- [ ] Wie sieht der konkrete Übergang von transparenten Spielzeug-Netzen (wie `micrograd`) zu Interpretability-Methoden bei großen Sprachmodellen aus?
 
 ## Geklärte Fragen
 *(Hier landen später beantwortete Fragen mit Link zum jeweiligen Eintrag.)*
