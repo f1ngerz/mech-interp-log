@@ -1,0 +1,4 @@
+freeze: auto
+title-block-banner: false
+toc: false
+date-format: "DD. MMM YYYY"

@@ -1,0 +1,293 @@
+/* Saubere Minimal-Ästhetik für mech-interp.log */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--mi-bg);
+  color: var(--mi-text);
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+/* Navbar: einspaltig, zentriert auf Textbreite, ohne Schatten */
+#quarto-header {
+  border-bottom: 1px solid var(--mi-border);
+  background-color: var(--mi-bg);
+}
+
+.navbar {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0.9rem 1rem;
+  box-shadow: none !important;
+  border: none !important;
+  background-color: var(--mi-bg) !important;
+}
+
+.navbar-brand {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--mi-text) !important;
+}
+
+.navbar-nav .nav-link {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-size: 0.88rem;
+  color: var(--mi-muted) !important;
+  padding: 0.25rem 0.65rem !important;
+  transition: color 0.15s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--mi-text) !important;
+}
+
+/* Hauptinhalt */
+main.content {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+/* Überschriften: klares Sans-Serif im Kontrast zum Serif-Fließtext */
+h1, h2, h3, h4, .title {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--mi-text);
+}
+
+h1, .title {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-top: 2.2rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--mi-border);
+  padding-bottom: 0.3rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Artikel-Metadaten (Datum, Tags) */
+.quarto-title-meta {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--mi-muted);
+  margin-top: 0.75rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--mi-border);
+}
+
+.quarto-title-meta-heading {
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mi-muted);
+}
+
+.quarto-categories {
+  margin-top: 0.5rem;
+  gap: 0.35rem;
+}
+
+.quarto-category {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace !important;
+  font-size: 0.72rem !important;
+  text-transform: lowercase;
+  border: 1px solid var(--mi-border) !important;
+  border-radius: 3px !important;
+  padding: 0.1rem 0.45rem !important;
+  color: var(--mi-muted) !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+
+/* Links */
+main a {
+  color: var(--mi-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--mi-accent) 40%, transparent);
+}
+
+main a:hover {
+  text-decoration-color: var(--mi-accent);
+}
+
+/* Intro-Block auf Startseite */
+.intro-note {
+  color: var(--mi-muted);
+  font-size: 0.98rem;
+  margin-bottom: 2.2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--mi-border);
+}
+
+/* Minimal-Listing-Tabelle */
+.quarto-listing-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.quarto-listing-table thead {
+  display: none;
+}
+
+.quarto-listing-table tr {
+  border-bottom: 1px solid var(--mi-border);
+}
+
+.quarto-listing-table tr:last-child {
+  border-bottom: none;
+}
+
+.quarto-listing-table td {
+  padding: 0.75rem 0.5rem 0.75rem 0 !important;
+  vertical-align: baseline;
+  border: none !important;
+  background: transparent !important;
+}
+
+.quarto-listing-table td.listing-date {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--mi-muted);
+  white-space: nowrap;
+  width: 7.5rem;
+}
+
+.quarto-listing-table td.listing-title a {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--mi-text);
+  text-decoration: none;
+}
+
+.quarto-listing-table td.listing-title a:hover {
+  color: var(--mi-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quarto-listing-table td.listing-categories {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.quarto-listing-table .listing-category {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  color: var(--mi-muted);
+  border: 1px solid var(--mi-border);
+  border-radius: 3px;
+  padding: 0.08rem 0.4rem;
+  margin-left: 0.25rem;
+  display: inline-block;
+}
+
+/* Code & Formeln */
+pre.sourceCode,
+div.sourceCode {
+  background-color: var(--mi-surface) !important;
+  border: 1px solid var(--mi-border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+code:not(.sourceCode) {
+  background-color: var(--mi-surface);
+  color: var(--mi-text);
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+  font-size: 0.86em;
+}
+
+.katex-display {
+  margin: 1.4rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+}
+
+/* Zitate & Callouts */
+blockquote {
+  border-left: 2px solid var(--mi-border);
+  padding-left: 1rem;
+  color: var(--mi-muted);
+  font-style: italic;
+  margin: 1.4rem 0;
+}
+
+.callout {
+  border: 1px solid var(--mi-border) !important;
+  border-left: 3px solid var(--mi-accent) !important;
+  border-radius: 4px !important;
+  background-color: var(--mi-surface) !important;
+}
+
+/* Abbildungen aus Notebooks */
+.cell-output-display img,
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+figcaption {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  font-size: 0.82rem;
+  color: var(--mi-muted);
+  margin-top: 0.4rem;
+}
+
+/* Footer */
+.nav-footer {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 2rem;
+  border-top: 1px solid var(--mi-border) !important;
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--mi-muted);
+}
+
+.nav-footer a {
+  color: var(--mi-muted);
+  text-decoration: none;
+}
+
+.nav-footer a:hover {
+  color: var(--mi-text);
+  text-decoration: underline;
+}
+
+/* Mobile Feinschliff */
+@media (max-width: 600px) {
+  .quarto-listing-table td.listing-categories {
+    display: none;
+  }
+  .quarto-listing-table td.listing-date {
+    width: 6.2rem;
+    font-size: 0.74rem;
+  }
+}

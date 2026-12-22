@@ -1,0 +1,21 @@
+---
+title: "Notizen & Mini-Projekte"
+pagetitle: "Notizen · mech-interp.log"
+title-block-banner: false
+listing:
+  contents: posts
+  include:
+    type: notiz
+  sort: "date desc"
+  type: table
+  fields: [date, title, categories]
+  date-format: "DD. MMM YYYY"
+  table-striped: false
+  table-hover: false
+  sort-ui: false
+  filter-ui: false
+---
+
+::: {.intro-note}
+Ausgearbeitete Deep Dives, Jupyter-Notebook-Experimente und kleine Forschungs-Sprints — getrennt von den kurzen täglichen Logs.
+:::

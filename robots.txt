@@ -1,0 +1,4 @@
+# Unlisted-Modus: Suchmaschinen-Indexierung vorerst unterbinden.
+# Zum späteren Veröffentlichen auf "Allow: /" ändern.
+User-agent: *
+Disallow: /

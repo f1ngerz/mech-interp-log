@@ -1,0 +1,51 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - robots.txt
+
+website:
+  title: "mech-interp.log"
+  description: "Lern- und Forschungsnotizen zu Mechanistic Interpretability."
+  site-url: "https://f1ngerz.github.io/mech-interp-log"
+  search: false
+  navbar:
+    pinned: false
+    collapse: true
+    right:
+      - href: index.qmd
+        text: Log
+      - href: notizen.qmd
+        text: Notizen
+      - href: fragen.qmd
+        text: Fragen
+      - href: ueber.qmd
+        text: Über
+  page-footer:
+    border: false
+    left: "mech-interp.log · Lern- & Forschungsnotizen"
+    right:
+      - text: "GitHub"
+        href: https://github.com/f1ngerz/mech-interp-log
+
+execute:
+  freeze: auto
+
+format:
+  html:
+    lang: de
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [darkly, styles/dark.scss]
+    css: styles/minimal.css
+    grid:
+      sidebar-width: 0px
+      body-width: 700px
+      margin-width: 0px
+      gutter-width: 1.5rem
+    html-math-method: katex
+    highlight-style: github
+    code-copy: true
+    code-overflow: scroll
+    link-external-newwindow: true
+    include-in-header: includes/head-unlisted.html

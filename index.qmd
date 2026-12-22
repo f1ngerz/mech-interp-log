@@ -1,0 +1,18 @@
+---
+pagetitle: "mech-interp.log"
+title-block-banner: false
+listing:
+  contents: posts
+  sort: "date desc"
+  type: table
+  fields: [date, title, categories]
+  date-format: "DD. MMM YYYY"
+  table-striped: false
+  table-hover: false
+  sort-ui: false
+  filter-ui: false
+---
+
+::: {.intro-note}
+Lern- und Forschungsnotizen zu **Mechanistic Interpretability** — mathematische Grundlagen, tägliche Learnings, Experimente in PyTorch und offene Fragen.
+:::

@@ -1,0 +1,19 @@
+---
+title: "Über dieses Logbuch"
+pagetitle: "Über · mech-interp.log"
+---
+
+Ich habe vor rund zehn Jahren meinen Bachelor in Physik gemacht und arbeite heute als IT-Systemadministrator. In diesem Logbuch dokumentiere ich meinen Weg in die **Mechanistic Interpretability** — mit dem Ziel, die mathematischen Zusammenhänge in der Tiefe zu verstehen und mittelfristig eigene kleine Forschungsprojekte durchzuführen.
+
+## Aktueller Lernpfad (Ziel: 7–10 Std. / Woche)
+
+- [ ] **Phase 1:** Mathe-Reaktivierung (Lineare Algebra, Matrix-Differentiation, Informationstheorie) & PyTorch / `einops`
+- [ ] **Phase 2:** Transformer-Mathematik von Grund auf (Residual Stream, QK-/OV-Circuits, GPT-2 from scratch)
+- [ ] **Phase 3:** Kern-MI (`TransformerLens`, Logit Lens, Activation Patching, IOI, Superposition, Grokking)
+- [ ] **Phase 4:** Moderne MI (`SAELens`, Sparse Autoencoders, Transcoder, `circuit-tracer` & Attribution Graphs)
+- [ ] **Phase 5:** Eigene 1–5-Tage-Forschungsprojekte & öffentliche Write-ups
+
+## Format
+* **Log:** Kurze, ehrliche Tagesnotizen (auch unfertige Gedanken und Sackgassen).
+* **Notizen:** Poliertere Herleitungen und reproduzierbare Jupyter-Notebook-Experimente.
+* **Fragen:** Eine fortlaufend gepflegte Sammlung offener Fragen.

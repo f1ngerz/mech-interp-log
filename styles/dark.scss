@@ -1,0 +1,37 @@
+/*-- scss:defaults --*/
+
+$body-bg: #141413;
+$body-color: #e8e7e3;
+$link-color: #7aa6d6;
+$link-hover-color: #a1c3e8;
+
+$navbar-bg: #141413;
+$navbar-fg: #e8e7e3;
+$navbar-hl: #7aa6d6;
+
+$footer-bg: #141413;
+$footer-fg: #93928b;
+
+$code-bg: #1d1d1b;
+$code-color: #e8e7e3;
+$code-block-bg: #1d1d1b;
+$code-block-border-left: false;
+
+$border-color: #2c2c28;
+$font-family-sans-serif: "Charter", "Iowan Old Style", "Palatino Linotype", "URW Palladio L", Georgia, serif;
+$headings-font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+
+$font-size-root: 17px;
+$line-height-base: 1.7;
+
+/*-- scss:rules --*/
+
+:root {
+  --mi-bg: #141413;
+  --mi-surface: #1d1d1b;
+  --mi-text: #e8e7e3;
+  --mi-muted: #93928b;
+  --mi-border: #2c2c28;
+  --mi-accent: #7aa6d6;
+}
