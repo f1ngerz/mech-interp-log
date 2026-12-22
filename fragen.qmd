@@ -16,5 +16,8 @@ Eine lebende Liste von Fragen, die beim Lesen, Rechnen und Experimentieren aufta
 ## Sparse Autoencoders & Circuit Tracing
 - [ ] Wann schlägt eine einfache lineare Probe ein vortrainiertes SAE-Feature — und woran erkennt man *Feature Absorption*?
 
+## Infrastruktur & Numerik
+- [ ] Hat die Hardware-Ausführung (CPU vs. GPU, Gleitkomma-Präzision wie `float32`/`bfloat16`, nicht-deterministische Rundung) in der Praxis Einfluss auf das Verhalten oder die Interpretierbarkeit eines Modells?
+
 ## Geklärte Fragen
 *(Hier landen später beantwortete Fragen mit Link zum jeweiligen Eintrag.)*
