@@ -1,0 +1,39 @@
+---
+title: "Tag 01: Micrograd, Backprop und erste Python-Hürden"
+date: 2026-12-22 19:30
+type: log
+phase: 1
+categories: [log, backprop, python]
+---
+
+## Was ich heute gemacht habe
+Zum Einstieg habe ich Andrej Karpathys [*micrograd*-Video](https://www.youtube.com/watch?v=VMj-3S1tku0) (2 h 20 min) komplett durchgearbeitet. Darin wird eine winzige Autograd-Engine und ein minimales neuronales Netz von Grund auf in reinem Python aufgebaut.
+
+## Kern-Intuition & Mathematik
+Der grundlegende Trainings-Loop — **Forward Pass → Backward Pass (Kettenregel) → Parameter-Update** — ist deutlich greifbarer geworden. Beeindruckend war vor allem, mit wie wenig Code das Ganze auskommt.
+
+Die Struktur des Netzes lässt sich sauber als geschachtelte Hierarchie lesen:
+
+* Ein **MLP** ist eine geordnete Liste von **Layern**.
+* Jeder **Layer** enthält eine Liste von **Neuronen**, die innerhalb desselben Layers nicht miteinander interagieren.
+* Jedes **Neuron** besitzt seine eigenen **Parameter** (Gewichte $w_i$ und Bias $b$).
+
+Beim Update werden für jeden einzelnen Parameter $\theta$ die Gradienten in Richtung des steilsten Abstiegs angewendet:
+
+$$\theta \leftarrow \theta - \eta \cdot \frac{\partial \mathcal{L}}{\partial \theta} \qquad (\text{z. B. } \eta = 0{,}01)$$
+
+Das Minuszeichen leuchtet direkt ein: Bei negativem Gradienten ergibt $-\eta \cdot (\text{negativ}) > 0$ — der Parameter wird größer, man tastet sich schrittweise das Minimum der Loss-Funktion hinunter.
+
+### Erster Gedanke zu Interpretability
+Noch ist nicht ganz greifbar, wie die Brücke von einfachen Zahlen und Loss-Funktionen zu echter *AI Interpretability* aussieht — bei `micrograd` liegt noch alles offen und lässt sich fast per Hand nachrechnen. Meine Arbeitshypothese nach Tag 1: Bei großen Modellen sind die Matrizen schlicht zu gigantisch, um den Forward-Pass direkt zu lesen. Interpretability muss also im Kern bedeuten, diese Komplexität in verstehbare Abstraktionen und kausale Zusammenhänge zu zerlegen. Besonders spannend finde ich dabei sprachbasierte Modelle (LLMs), weil viele heutige Agentensysteme ihre sichtbare „Kognition“ genau auf dieser Ebene abbilden.
+
+## Wo es gehakt hat / Überraschung
+* **Python war heute die größere Hürde als die Neuronen:** Nach längerer Pause waren viele Python-Eigenheiten ungewohnt — etwa Unterstrich-Konventionen (`__add__` vs. `_backward`), List Comprehensions und das Zusammenspiel von Listen und Tupeln. Hier brauche ich gezielt eigene Code-Übungen.
+* **Eingerostetes Mathe-Muskelgedächtnis:** Beim Pausieren und Mitrechnen fiel mir selbst $\frac{d}{dx} e^x = e^x$ nicht sofort aus dem Stegreif ein. Die Konzepte sind schnell wieder da, aber die Routine muss erst wieder anlaufen.
+
+## Offene Fragen
+- [ ] Wie funktionieren Tensor-Operationen in PyTorch unter der Haube auf CPU vs. GPU — und hat das (z. B. über numerische Präzision) überhaupt Einfluss auf das Verhalten und die Interpretierbarkeit eines Modells?
+- [ ] Wie sieht der konkrete Übergang von solchen transparenten Spielzeug-Netzen zu Interpretability-Methoden bei großen Sprachmodellen aus?
+
+## Nächster Schritt
+Ein kurzes, gezieltes **Python- & PyTorch-Tensor-Warm-up** (Listen, Tupel, List Comprehensions, Slicing, Broadcasting sowie ein minimales Beispiel mit `torch.tensor(..., requires_grad=True)` und `.backward()`) — und danach direkt weiter zu Karpathys [`makemore` Teil 1](https://karpathy.ai/zero-to-hero.html) für das erste kleine Sprachmodell in PyTorch.
