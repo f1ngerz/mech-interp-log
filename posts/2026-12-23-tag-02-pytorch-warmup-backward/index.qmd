@@ -27,5 +27,9 @@ Mit $x = 3$ (Krümmung $\mathcal{L}''(w) = 2x^2 = 18$) oszilliert das Update ab 
 * **Eingerostete Mathe-Routine:** Bei der Frage nach dem genauen Überschieß-Punkt der Parabel habe ich gemerkt, wie stark die schnelle Rechen-Intuition aus dem Physikstudium verkalkt ist. Im Kopf ging das nicht mehr einfach so — mit Stift und Papier wäre es besser gegangen.
 * **Python-Syntax:** Hier und da noch holprig, aber Listen, Vektoren und die grundlegenden Operationen werden greifbarer.
 
+## Offene Fragen (Gemini-Assistent)
+- [ ] Wie verhalten sich Lernrate und Krümmung (Hesse-Matrix) in Netzen mit vielen Parametern — und warum entschärfen Normalisierung (z. B. LayerNorm) und Optimizer wie Adam das Überschieß-Problem?
+- [ ] Warum addiert PyTorch Gradienten bei wiederholtem `.backward()` standardmäßig auf (`+=`), statt sie zu überschreiben — und wann ist genau das bei großen Modellen (*Gradient Accumulation*) sogar gewollt?
+
 ## Nächster Schritt
 Weiter mit **Übung 02** (spoilerfreier aufgebaut): das erste Mini-Sprachmodell in PyTorch (Bigram-Modell aus Karpathys `makemore` Teil 1) — zusammen mit **Softmax als Boltzmann-Verteilung**, **Cross-Entropy Loss** und dem Einstieg in **`einops.einsum`**.
