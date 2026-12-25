@@ -1,0 +1,38 @@
+---
+title: "Tag 03: Bigram-Notebook durch — Legosteine sind da, die Bauanleitung fehlt noch"
+date: 2026-12-26 00:30
+type: log
+phase: 1
+categories: [log, pytorch, einops, konzept]
+---
+
+## Was ich heute gemacht habe
+Ich habe das zweite Übungs-Notebook ([`02_bigram_softmax_einops.ipynb`](https://github.com/f1ngerz/mech-interp-log/blob/main/_exercises/02_bigram_softmax_einops.ipynb)) komplett durchgearbeitet: Zeichen-Tokenizer (`stoi`/`itos`), One-Hot-Kodierung, numerisch stabiler Softmax als Boltzmann-Verteilung, Negative Log-Likelihood / Cross-Entropy, Einstieg in `einops.einsum` und der Trainings-Loop für ein minimales Bigram-Sprachmodell (0-Layer-Transformer).
+
+## Kern-Intuition & Mathematik
+Isoliert betrachtet ergeben die einzelnen Bausteine meist Sinn — im Kern beschreibt das ganze Modell eine einzige Kette von Shape-Übergängen (mit $N$ Beispielen und Vokabulargröße $V$):
+
+$$\text{Text} \;\xrightarrow{\text{stoi}}\; (N,) \;\xrightarrow{\text{one\_hot}}\; (N, V) \;\xrightarrow{\cdot\, W}\; (N, V) \;\xrightarrow{\text{softmax}}\; (N, V) \;\xrightarrow{\text{Index}}\; (N,) \;\xrightarrow{-\overline{\ln p}}\; ()$$
+
+Die einzelnen Legosteine liegen jetzt auf dem Tisch — was noch fehlt, ist die Sicherheit, die Bauanleitung selbst aus dem Kopf zusammenzusetzen.
+
+## Wo es gehakt hat / Überraschung
+* **Deutlicher Schwierigkeitssprung:** Im Vergleich zu Übung 01 waren es viele konzeptionelle Sprünge auf einmal; etliche Aufgaben gingen nur mit den Tipps und der Anleitung.
+* **Mentale Visualisierung der Tensor-Operationen:** Was genau womit multipliziert wird und welche Dimension man wann und warum reduziert (`dim=-1`, `keepdim=True`), sitzt im Kopf noch nicht stabil.
+* **Das Big Picture hinkt hinterher:** Auch das Zusammenspiel von Dictionaries, Index-Umrechnungen und Auswertungen ist isoliert nachvollziehbar, aber als zusammenhängendes Gesamtbild noch zu bruchstückhaft.
+
+## Wie ich die Hürden angehe
+Statt direkt den nächsten neuen Algorithmus draufzupacken, schiebe ich bewusst eine **Konzept- & Konsolidierungs-Sitzung (Übung 03)** ein:
+1. **High-Level-Visualisierung vorab:** Kurze visuelle Videos (3Blue1Brown zu Matrixmultiplikation/Dimensionswechseln und dem Gesamtbild neuronaler Netze), um das „Was wird womit multipliziert?“ im Kopf zu verankern.
+2. **Röntgenblick an einer winzigen $V = 3$-Welt:** Alle bisherigen Bausteine einmal an nur 2 Mini-Wörtern (`"ab"`, `"ba"`) so durchspielen, dass man jede einzelne Matrix komplett ausdrucken und mit dem Auge verfolgen kann — inkl. Shape-Vorhersage-Übungen zu `dim=0` vs. `dim=1`, `keepdim=True` und einer kompletten 6-Zeilen-Pipeline zum Selbst-Zusammenbauen.
+
+## Offene Fragen (Gemini-Assistent)
+- [ ] Wie hilft eine konsequente „Dimensionsanalyse“ der Tensor-Achsen (`N` = Beispiele, `V` = Vokabular), jede Zeile PyTorch-Code zu lesen, ohne über Shapes zu stolpern?
+- [ ] Wo genau stößt das 0-Layer-Bigram-Modell konzeptionell an seine Grenze — und welcher eine zusätzliche Baustein (Kontext mehrerer Zeichen) durchbricht sie?
+
+## Nächster Schritt
+Konzept- & Konsolidierungs-Sitzung (**Übung 03**): das Gesamtbild, Tensor-Shapes und den kompletten Datenfluss verfestigen, bevor es mit dem nächsten Modell weitergeht.
+
+* **Übungs-Notebook:** [`03_big_picture_shapes_und_datenfluss.ipynb`](https://github.com/f1ngerz/mech-interp-log/blob/main/_exercises/03_big_picture_shapes_und_datenfluss.ipynb) · [Direkt in Google Colab öffnen](https://colab.research.google.com/github/f1ngerz/mech-interp-log/blob/main/_exercises/03_big_picture_shapes_und_datenfluss.ipynb)
+* **High-Level Videos (empfohlen vor dem Notebook):** 3Blue1Brown – [*Linear transformations and matrices*](https://www.3blue1brown.com/lessons/linear-transformations/) (~11 min) · [*Matrix multiplication as composition*](https://www.3blue1brown.com/lessons/matrix-multiplication/) (~10 min) · [*Nonsquare matrices as transformations between dimensions*](https://www.3blue1brown.com/lessons/nonsquare-matrices/) (~4 min) · [*But what is a Neural Network?*](https://www.3blue1brown.com/lessons/neural-networks/) (~19 min)
+* **Kurz-Referenz:** PyTorch – [*Broadcasting semantics*](https://docs.pytorch.org/docs/stable/notes/broadcasting.html) · Andrej Karpathy – [*Building makemore (Teil 1)*](https://www.youtube.com/watch?v=PaCmpygFfXo)
