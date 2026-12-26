@@ -13,6 +13,17 @@ Ich habe vor rund zehn Jahren meinen Bachelor in Physik gemacht und arbeite heut
 - [ ] **Phase 4:** Moderne MI (`SAELens`, Sparse Autoencoders, Transcoder, `circuit-tracer` & Attribution Graphs)
 - [ ] **Phase 5:** Eigene 1–5-Tage-Forschungsprojekte & öffentliche Write-ups
 
+## Offene Videos & Lektüre (Merkliste)
+
+* **Lineare Algebra & Gesamtbild (3Blue1Brown):**
+  - [ ] [*Linear transformations and matrices*](https://www.3blue1brown.com/lessons/linear-transformations/) (~11 min)
+  - [ ] [*Matrix multiplication as composition*](https://www.3blue1brown.com/lessons/matrix-multiplication/) (~10 min)
+  - [ ] [*Nonsquare matrices as transformations between dimensions*](https://www.3blue1brown.com/lessons/nonsquare-matrices/) (~4 min)
+  - [ ] [*But what is a Neural Network?*](https://www.3blue1brown.com/lessons/neural-networks/) (~19 min)
+* **Informationstheorie & Sprachmodelle:**
+  - [ ] Chris Olah – [*Visual Information Theory*](https://colah.github.io/posts/2015-09-Visual-Information/) (*Codes*, *Entropy*, *Cross-Entropy*, ~15 min)
+  - [ ] Andrej Karpathy – [*Building makemore Part 2: MLP*](https://www.youtube.com/watch?v=TCH_1BHY58I) (begleitend zu Übung 04)
+
 ## Format
 * **Log:** Kurze, ehrliche Tagesnotizen (auch unfertige Gedanken und Sackgassen).
 * **Notizen:** Poliertere Herleitungen und reproduzierbare Jupyter-Notebook-Experimente.
