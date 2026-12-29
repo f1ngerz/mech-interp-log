@@ -1,0 +1,46 @@
+---
+title: "Tag 05: 2-Layer-MLP, 2D-Embedding-Geometrie & Johnson-Lindenstrauss"
+date: 2026-12-29 14:25
+type: log
+phase: 1
+categories: [log, pytorch, embeddings, geometrie, interpretability]
+---
+
+## Was ich heute gemacht habe
+Ich habe **Übung 04** ([`04_mlp_embeddings_kontext.ipynb`](https://github.com/f1ngerz/mech-interp-log/blob/main/_exercises/04_mlp_embeddings_kontext.ipynb)) komplett durchgearbeitet: Kontextfenster (`block_size`), gelernte Embeddings (`C[X]` + `einops.rearrange`), ein 2-Layer-MLP mit `tanh` und als Abschluss einen 2D-Embedding-Plot aller 27 Zeichen auf `names.txt` sowie generatives Sampling. Das Grundverständnis dafür, *welche* Bausteine man nutzt, *warum* man sie nutzt und wie der Loss über Gradienten sinkt, wird spürbar besser — auch wenn die Umsetzung im Code noch holpert.
+
+## Kern-Intuition & Mathematik
+
+### 1. Erster Interpretability-Blick im 2D-Embedding-Raum
+Im 2D-Plot ordnet das Netz Konsonanten und Vokale grob in eigene Bereiche, während das Start-/End-Token `'.'` weit abseits liegt. Überraschend war zunächst, dass `'a'` und `'e'` relativ weit voneinander entfernt liegen, obwohl beides Vokale sind. Eine plausible Erklärung: Beide teilen zwar ihre Rolle als Vokal, aber bei Vornamen steht `'a'` extrem häufig am **Wortende** (*Emma, Anna, Olivia*). In einem engen 2D-Raum muss das Modell zwei Zeichen, die sich in einer Eigenschaft ähneln, entlang der anderen verfügbaren Richtung auseinanderziehen, sobald ihre Position/Übergangsstatistik stark abweicht — sonst zahlt es beim Loss drauf.
+
+### 2. Wann wird ein Embedding-Raum zu „eng“? (Johnson-Lindenstrauss)
+Daraus ergab sich direkt die Frage, ob ein Raum mit $d < V$ bei großem Vokabular irgendwann nicht mehr „hochauflösend“ genug ist. Statt eines festen linearen Verhältnisses „Dimensionen pro Zeichen“ gibt es drei Regimes über die maximal erlaubte Richtungs-Überlappung $\varepsilon \in [0, 1]$:
+
+* **$\varepsilon = 0$ (exakte Orthogonalität, null Interferenz):** braucht $d \ge V$ (One-Hot).
+* **$0 < \varepsilon < 1$ (Fast-Orthogonalität):** Nach dem **Johnson-Lindenstrauss-Lemma** genügt
+  $$d \sim \frac{\log V}{\varepsilon^2}$$
+  Die benötigte Dimension wächst also nur **logarithmisch** mit der Vokabulargröße $V$ — in $\mathbb{R}^d$ passen exponentiell viele fast-orthogonale Richtungen. Teuer ist nicht $V$, sondern kleine Interferenz $\varepsilon$ (halbe Überlappung $\Rightarrow$ $4\times$ so viele Dimensionen).
+* **$\varepsilon = 1$ (nur noch 1D-Skalarwerte):** $d = 1$ — für lineare Schichten und Skalarprodukte praktisch unbrauchbar.
+
+Das schlägt direkt die Brücke zu **Superposition** (mehr Konzepte als Dimensionen über fast-orthogonale Richtungen) und zum **Softmax Bottleneck** (wenn $d$ kleiner ist als die intrinsische Dimensionalität der Aufgabe).
+
+### 3. Neues Optimum auf `["ab", "ba"]`
+Mit `block_size = 2` fällt der Loss deutlich unter die Bigram-Grenze ($\ln 2 \approx 0{,}693$). Von den 6 Trainingspaaren bleiben genau **2** echte 50/50-Situationen übrig — beide Male am Wortanfang (`'..' → 'a'` bzw. `'..' → 'b'`), während die übrigen 4 Übergänge (inkl. Wortende `'ab' → '.'` und `'ba' → '.'`) zu 100 % deterministisch sind (Loss = 0):
+
+$$\mathcal{L}_{\min} = \frac{2 \cdot \ln(2) + 4 \cdot 0}{6} = \frac{1}{3} \ln(2) \approx 0{,}231\text{ Nats}$$
+
+## Wo es gehakt hat / Überraschung
+* **Syntax & freies Abrufen bleiben schwierig:** Wenn ich die Erklärung sehe, ergibt vieles auf Anhieb Sinn — aber selbstständig aus dem Kopf zu rekonstruieren, welcher Teil genau was macht (Forward, Softmax und besonders die generative Sampling-Schleife am Ende), klappt noch nicht wirklich flüssig.
+* **Übersetzung Mathe → Code:** Auf der abstrakt-mathematischen Ebene werden die Zusammenhänge greifbarer, aber der Sprung von der Idee in sauberen PyTorch-Code fühlt sich noch nicht natürlich an.
+
+## Offene Fragen (Gemini-Assistent)
+- [ ] Bestätigt sich deine `'a'`-vs.-`'e'`-Hypothese experimentell, wenn wir dem MLP statt 2D einen **8D-Embedding-Raum** geben — rücken `'a'` und `'e'` nach Kosinus-Ähnlichkeit zusammen, sobald eine eigene Dimension für „Wortende“ frei wird?
+- [ ] Wie sieht das **Johnson-Lindenstrauss-Raumwunder** ganz konkret im Histogramm aus, wenn man 100 zufällige Vektoren in 2D, 16D und 256D auf ihre paarweise Kosinus-Ähnlichkeit prüft?
+
+## Nächster Schritt
+Abschluss von **Phase 1** mit **Übung 05**: erst die generative Sampling-Schleife einmal im Röntgenblick entzaubern, dann das eigene MLP sauber in idiomatisches PyTorch (`nn.Module`, `nn.Embedding`, `nn.Linear`, `AdamW`, Train/Val-Split) übersetzen — und schließlich deine `'a'`-vs.-`'e'`-Hypothese sowie Johnson-Lindenstrauss per Kosinus-Ähnlichkeit im 8D- und 256D-Raum experimentell testen.
+
+* **Übungs-Notebook:** [`05_nn_module_sampling_und_geometrie.ipynb`](https://github.com/f1ngerz/mech-interp-log/blob/main/_exercises/05_nn_module_sampling_und_geometrie.ipynb) · [Direkt in Google Colab öffnen](https://colab.research.google.com/github/f1ngerz/mech-interp-log/blob/main/_exercises/05_nn_module_sampling_und_geometrie.ipynb)
+* **Passende Videos & Tutorials:** PyTorch – [*Building Models with PyTorch (`nn.Module`)*](https://docs.pytorch.org/tutorials/beginner/introyt/modelsyt_tutorial.html) · 3Blue1Brown – [*Dot products and duality*](https://www.3blue1brown.com/lessons/dot-products/) (~15 min)
+* **MI-Ausblick & Merkliste:** Elhage et al. (Anthropic) – [*Toy Models of Superposition*](https://transformer-circuits.pub/2022/toy_model/index.html) (nur die kurze Einleitung!) · [Offene Video-Merkliste](../../ueber.qmd#offene-videos-lektüre-merkliste)
