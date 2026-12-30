@@ -7,7 +7,7 @@ Ich habe vor rund zehn Jahren meinen Bachelor in Physik gemacht und arbeite heut
 
 ## Aktueller Lernpfad (Ziel: 7–10 Std. / Woche)
 
-- [ ] **Phase 1:** Mathe-Reaktivierung (Lineare Algebra, Matrix-Differentiation, Informationstheorie) & PyTorch / `einops`
+- [x] **Phase 1:** Mathe-Reaktivierung (Lineare Algebra, Matrix-Differentiation, Informationstheorie) & PyTorch / `einops`
 - [ ] **Phase 2:** Transformer-Mathematik von Grund auf (Residual Stream, QK-/OV-Circuits, GPT-2 from scratch)
 - [ ] **Phase 3:** Kern-MI (`TransformerLens`, Logit Lens, Activation Patching, IOI, Superposition, Grokking)
 - [ ] **Phase 4:** Moderne MI (`SAELens`, Sparse Autoencoders, Transcoder, `circuit-tracer` & Attribution Graphs)
@@ -20,9 +20,14 @@ Ich habe vor rund zehn Jahren meinen Bachelor in Physik gemacht und arbeite heut
   - [ ] [*Matrix multiplication as composition*](https://www.3blue1brown.com/lessons/matrix-multiplication/) (~10 min)
   - [ ] [*Nonsquare matrices as transformations between dimensions*](https://www.3blue1brown.com/lessons/nonsquare-matrices/) (~4 min)
   - [ ] [*But what is a Neural Network?*](https://www.3blue1brown.com/lessons/neural-networks/) (~19 min)
-* **Informationstheorie & Sprachmodelle:**
+  - [ ] [*Dot products and duality*](https://www.3blue1brown.com/lessons/dot-products/) (~15 min)
+* **Informationstheorie & Phase 1:**
   - [ ] Chris Olah – [*Visual Information Theory*](https://colah.github.io/posts/2015-09-Visual-Information/) (*Codes*, *Entropy*, *Cross-Entropy*, ~15 min)
-  - [ ] Andrej Karpathy – [*Building makemore Part 2: MLP*](https://www.youtube.com/watch?v=TCH_1BHY58I) (begleitend zu Übung 04)
+  - [ ] Andrej Karpathy – [*Building makemore Part 2: MLP*](https://www.youtube.com/watch?v=TCH_1BHY58I)
+* **Phase 2 — Transformer-Mathematik & Circuits:**
+  - [ ] 3Blue1Brown – [*Attention in transformers, step-by-step*](https://www.3blue1brown.com/lessons/attention/) (~26 min, perfekt zu Übung 06)
+  - [ ] Elhage et al. (Anthropic, 2021) – [*A Mathematical Framework for Transformer Circuits*](https://transformer-circuits.pub/2021/framework/index.html) (abschnittsweise)
+  - [ ] Andrej Karpathy – [*Let's build GPT: from scratch, in code, spelled out*](https://www.youtube.com/watch?v=kCc8FmEb1nY)
 
 ## Format
 * **Log:** Kurze, ehrliche Tagesnotizen (auch unfertige Gedanken und Sackgassen).
