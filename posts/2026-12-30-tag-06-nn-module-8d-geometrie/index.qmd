@@ -1,0 +1,32 @@
+---
+title: "Tag 06: Einstieg in nn.Module, 8D-Nachbarschaften & Abschluss Phase 1"
+date: 2026-12-30 12:25
+type: log
+phase: 1
+categories: [log, pytorch, geometrie, interpretability]
+---
+
+## Was ich heute gemacht habe
+Ich habe **Übung 05** ([`05_nn_module_sampling_und_geometrie.ipynb`](https://github.com/f1ngerz/mech-interp-log/blob/main/_exercises/05_nn_module_sampling_und_geometrie.ipynb)) durchgearbeitet: den 1-Schritt-Sampler (`sample_next_id`), den Übergang von handgebauten Parametern zu PyTorchs `nn.Module` (`nn.Embedding`, `nn.Linear`, `AdamW`), die Kosinus-Ähnlichkeitsmatrix im 8D-Embedding-Raum, die Vokal-vs.-Konsonant-Richtungsprobe und das Johnson-Lindenstrauss-Histogramm. Damit hake ich **Phase 1** ab und starte als Nächstes in **Phase 2 (Transformer-Mathematik)**.
+
+## Kern-Intuition & Mathematik
+* **`einsum` klickt durch Wiederholung:** Durch die mehrfache Anwendung wird endlich greifbarer, was `einsum` leistet — statt abstrakter Syntax fühlt es sich langsam nach einem echten Werkzeug an.
+* **8D-Nachbarschaften & Vokal-Achse (`a`, `e`, `u`):** In den Rohdaten der nächsten Nachbarn ist `'a'` der nächste Nachbar von `'e'`, während umgekehrt `'u'` noch näher an `'a'` liegt als `'e'`. Die Kosinus-Ähnlichkeit selbst ist symmetrisch ($\cos(a,e) = \cos(e,a)$), aber *„nächster Nachbar“* ist es nicht (wie auf einer Linie `u — a —— e`). Auf der 1D-Vokal-Konsonant-Achse landen `'a'` und `'e'` praktisch auf exakt derselben Höhe, während sie sich in den übrigen 7 Dimensionen weiter unterscheiden können.
+* **Zufallsvektoren in hohen Dimensionen:** Zwei unabhängig gezogene normierte Zufallsvektoren in $\mathbb{R}^d$ sind nicht exakt orthogonal, sondern streuen wie ein Random Walk mit Standardabweichung $\approx \frac{1}{\sqrt{d}}$ (bei $d = 256$ also $\approx 0{,}06$) um $0$ — und diese enge Streuung bleibt selbst dann erhalten, wenn man viel mehr Vektoren als Dimensionen ($M \gg d$) in den Raum packt.
+* **Underfitting vs. Overfitting (Kompressionsdruck):** Zu wenig Kapazität führt zu **Underfitting** (Train- und Validation-Loss bleiben hoch). Zu viele Freiheitsgrade relativ zur Datenmenge führen zu **Overfitting** (Train-Loss fällt, Validation-Loss steigt — das Modell merkt sich Einzelfälle isoliert statt gemeinsamer Struktur). Ein knapper Raum wirkt als Kompressionsdruck; große LLMs generalisieren trotz hohem $d$, weil die Datenmenge und Anzahl echter Sprachkonzepte noch weit größer sind als $d$.
+
+## Wo es gehakt hat / Überraschung
+* **Syntax weiter holprig:** Da fast jede Übung neue Module oder Funktionsweisen einführt, bleibt die reine Syntax noch stockend. Für die Praxis ist das wohl realistisch (Doku, Beispielcode und KI helfen beim Zusammenschrauben), solange das konzeptionelle Verständnis dahinter trägt.
+* **Kehrseite von `nn.Module`:** Es ist angenehm, sich das mathematische Klein-Klein (`W -= lr * W.grad`) sparen zu können — gleichzeitig merkt man sofort, dass höhere Abstraktionen dazu verleiten, wieder zu vergessen, was unter der Haube passiert.
+* **Begriffs- & Denk-Stolperer:** Ich hatte kurz Under- und Overfitting verwechselt und mich über die Streuung bei 100 Vektoren in 256D sowie die asymmetrischen nächsten Nachbarn von `'a'` und `'e'` gewundert. `nn.Module`, `AdamW`, Sampling und Kosinus-Ähnlichkeit habe ich jetzt einmal angewendet, würde mich darin aber noch nicht als firm bezeichnen.
+
+## Offene Fragen (Gemini-Assistent)
+- [ ] Wie löst **Self-Attention** das starre Kontextfenster (`block_size = 3`) unseres MLPs auf, sodass jedes Token dynamisch entscheiden kann, auf welche früheren Stellen im Text es schaut?
+- [ ] Wenn wir einen minimalen 1-Layer-Attention-Only-Transformer auf einer Kopier-Aufgabe trainieren: Was sehen wir in der **Attention-Heatmap** (QK-Circuit) und in der zusammengefalteten **OV-Matrix** ($W_U W_O W_V W_E$)?
+
+## Nächster Schritt
+Start in **Phase 2 (Transformer-Mathematik von Grund auf)** mit **Übung 06**: Wir bauen mit exakt den bekannten PyTorch-Bausteinen (`nn.Module`, `nn.Linear`, `einsum`, `softmax`, `AdamW`) unseren ersten **kausalen Self-Attention-Head im Residual Stream** — und extrahieren am Ende unseren allerersten echten **Copy-OV-Circuit** nach Elhage et al. (2021).
+
+* **Übungs-Notebook:** [`06_self_attention_und_residual_stream.ipynb`](https://github.com/f1ngerz/mech-interp-log/blob/main/_exercises/06_self_attention_und_residual_stream.ipynb) · [Direkt in Google Colab öffnen](https://colab.research.google.com/github/f1ngerz/mech-interp-log/blob/main/_exercises/06_self_attention_und_residual_stream.ipynb)
+* **Passende Videos (sehr empfehlenswert zu Phase 2):** 3Blue1Brown – [*Attention in transformers, step-by-step*](https://www.3blue1brown.com/lessons/attention/) (~26 min) · Andrej Karpathy – [*Let's build GPT: from scratch, in code, spelled out*](https://www.youtube.com/watch?v=kCc8FmEb1nY)
+* **Pflichtlektüre Phase 2 & Merkliste:** Elhage et al. (Anthropic, 2021) – [*A Mathematical Framework for Transformer Circuits*](https://transformer-circuits.pub/2021/framework/index.html) (Abschnitte *Transformer Overview* & *Splitting Attention Heads into Independent Terms*) · [Offene Video- & Lektüre-Merkliste](../../ueber.qmd#offene-videos-lektüre-merkliste)
