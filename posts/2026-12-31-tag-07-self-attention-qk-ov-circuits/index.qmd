@@ -1,0 +1,40 @@
+---
+title: "Tag 07: Self-Attention, QK- vs. OV-Heatmap & warum jede Matrix ihre Rolle bekommt"
+date: 2026-12-31 17:30
+type: log
+phase: 2
+categories: [log, transformer, attention, circuits, interpretability]
+---
+
+## Was ich heute gemacht habe
+Ich habe das 3Blue1Brown-Video [*Attention in transformers, step-by-step*](https://www.3blue1brown.com/lessons/attention/) angeschaut und **Übung 06** ([`06_self_attention_und_residual_stream.ipynb`](https://github.com/f1ngerz/mech-interp-log/blob/main/_exercises/06_self_attention_und_residual_stream.ipynb)) durchgearbeitet: kausale Self-Attention und einen `SingleHeadAttention`-Block als `nn.Module` implementiert, einen minimalen 1-Layer-Transformer auf der Position-0-Kopieraufgabe (`['f', 'a', 'c', 'b', '?'] → 'f'`) trainiert und die QK- und OV-Heatmaps ausgewertet.
+
+## Kern-Intuition & Mathematik
+* **Arbeitsteilung QK vs. OV:**
+  * **Heatmap 1 (QK / Attention-Muster):** zeigt die Mischgewichte (Zeilensumme $1$), also von welcher Position auf welche frühere Position geschaut wird.
+  * **Heatmap 2 (OV-Circuit $W_U W_O W_V W_E$):** kein Testdurchlauf, sondern das reine Produkt der 4 fertig trainierten Matrizen. Weil auf diesem Pfad keine Nichtlinearität liegt, lässt sich die gelernte Kopier-Regel direkt an der hellen Diagonalen ablesen — in allgemeineren Modellen sind das natürlich weiche Logit-Beiträge (Wahrscheinlichkeits-Tendenzen), nicht nur 1-zu-1-Kopien.
+* **Warum welche Matrix ihre Rolle bekommt (Wirkmöglichkeiten in der Gleichung):**
+  $$\text{Attn}(x) = \text{Softmax}\!\left(\frac{(x W_Q^T)(x W_K^T)^T}{\sqrt{d}}\right) (x W_V^T)\, W_O^T$$
+  Am Anfang sind alle Matrizen identischer Zufall. Ihre Funktion entsteht allein dadurch, **worauf sie überhaupt wirken können**: $W_Q$ und $W_K$ wirken ausschließlich *vor* dem Softmax auf die Mischgewichte $A_{qk}$; $W_V$ und $W_O$ wirken ausschließlich *hinter* dem Softmax auf die Umformung der herübergeholten Vektoren. Jede Matrix tut im Training ihr Möglichstes innerhalb genau dieser Einschränkung.
+* **Warum 2 kausale Layer ohne Zukunfts-Blick das `'*'`-Marker-Problem lösen:** Statt in die Zukunft zu schauen, kopiert **Layer 0** (*Previous-Token-Head*) einfach 1 Schritt rückwärts, sodass das Token hinter `'*'` diese Markierung in seinem Residual Stream trägt — **Layer 1** findet dann genau dieses markierte Token über seinen Key (**K-Composition** / Grundprinzip von *Induction Heads*).
+* **Übertragbarkeit auf andere Domänen:** Nur der erste Adapter ($W_E + W_{\text{pos}}$) ist sprachspezifisch — sobald Bilder (Kacheln), Audio oder Proteine als Sequenz von Vektoren `(T, d)` vorliegen, arbeitet derselbe Transformer-Kern darauf.
+
+## Wo es gehakt hat / Überraschung
+* **Python-Vererbung & die 6 Matrizen:** Klassenvererbung (`nn.Module`) war anfangs wieder sperrig, hat nach etwas Zähneausbeißen aber Klick gemacht. Die Dimensionsübergänge liefen meist sauber, aber die qualitative Begründung, *warum* welche der 6 Matrizen ($W_E, W_Q, W_K, W_V, W_O, W_U$) genau das tut, sitzt noch nicht komplett eingerastet im Kopf.
+* **Verwunderung bei Heatmap 1:** Ich war irritiert, warum Zeilen 0–3 überhaupt Werte hatten, wenn der Loss doch nur an Position 4 (`'?'`) lag. Auflösung: Self-Attention rechnet immer alle Positionen parallel; Zeilen 1–3 bekommen einfach kein Loss-Signal (Restgewichte), und Zeile 0 ist wegen der kausalen Maske zwingend `[1, 0, 0, 0, 0]`.
+* **Erste Vermutung zur Marker-Aufgabe:** Ich dachte erst, ein zweiter Layer müsste dafür „nach vorne“ schauen können — tatsächlich reicht zweimal rückwärts schauen über den gemeinsamen Residual Stream.
+
+## Offene Fragen
+- [ ] Wie beschneidet man die Wirkmöglichkeiten einzelner Matrizen (Dimensionen, Bottlenecks, Architektur-Verdrahtung) am sinnvollsten, damit ein Modell genau die gewünschten Funktionen sauber ausbilden kann?
+- [ ] Wie genau sieht die Übertragung derselben Transformer-Mechanismen auf Nicht-Sprachmodelle (z. B. Bild- oder Physik-Modelle) in der Praxis aus?
+
+## Offene Fragen (Gemini-Assistent)
+- [ ] Entstehen in einem 2-Layer-Transformer auf variablen Wiederholungssequenzen (`[A][B] ... [A] → [B]`) der **Previous-Token-Head** (Layer 0) und der **Induction Head** (Layer 1) wirklich spontan aus Zufallsgewichten — ohne Positions-Abkürzung?
+- [ ] Was passiert, wenn man den Previous-Token-Head in Layer 0 nach dem Training gezielt auf Null setzt (**Ablation**)?
+
+## Nächster Schritt
+Direkt an den 2-Layer-Trick anknüpfen mit **Übung 07 (Phase 2)**: Multi-Head Attention additiv im Residual Stream bauen, zwei Layer stapeln — und zuerst das **`'*'`-Marker-Problem** und danach einen echten inhaltsbasierten **Induction Head** (`[A][B] ... [A] → [B]`) live in beiden Heatmaps beobachten.
+
+* **Übungs-Notebook:** [`07_two_layer_composition_induction_head.ipynb`](https://github.com/f1ngerz/mech-interp-log/blob/main/_exercises/07_two_layer_composition_induction_head.ipynb) · [Direkt in Google Colab öffnen](https://colab.research.google.com/github/f1ngerz/mech-interp-log/blob/main/_exercises/07_two_layer_composition_induction_head.ipynb)
+* **Passende Primärquellen:** Elhage et al. (Anthropic, 2021) – [*A Mathematical Framework for Transformer Circuits*](https://transformer-circuits.pub/2021/framework/index.html) (Abschnitt *„Two-Layer Attention-Only Transformers“*) · Olsson et al. (Anthropic, 2022) – [*In-context Learning and Induction Heads*](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/) (Einleitung & Schema)
+* **Merkliste:** [Offene Videos & Lektüre](../../ueber.qmd#offene-videos-lektüre-merkliste)
